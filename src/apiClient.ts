@@ -24,12 +24,13 @@ export const expireLink = async (linkId: string) => {
     await instance.post(`api/links/${linkId}/expire`);
 }
 
-export const refreshLink = async (linkId: string, playableLink: string, headers: Record<string, string>) => {
+export const refreshLink = async (linkId: string, playableLink: string, headers: Record<string, string>, size?: number) => {
     console.log(`requesting link info for linkId:${linkId}`);
     await instance.put(`api/links/${linkId}/refresh`, {
         json: {
             playableLink,
-            headers
+            headers,
+            ...(size != null ? { size } : {})
         }
     });
 }

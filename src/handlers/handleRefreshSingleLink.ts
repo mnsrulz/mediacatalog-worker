@@ -18,10 +18,10 @@ export const handleRefreshSingleLink = async (message: { id: string }) => {
         await expireLink(message.id);
     } else if (result.length === 1) {
         log.info(`found a good link for this playable link: ${parentLink}`);
-        await refreshLink(message.id, result[0].link, result[0].headers);
+        await refreshLink(message.id, result[0].link, result[0].headers, parseInt(result[0].size || '0') || undefined);
     } else {
         log.info(`found multiple good links '${result.length}' for this playable link: ${parentLink}`);
-        await refreshLink(message.id, result[0].link, result[0].headers);
+        await refreshLink(message.id, result[0].link, result[0].headers, parseInt(result[0].size || '0') || undefined);
     }
 }
 
